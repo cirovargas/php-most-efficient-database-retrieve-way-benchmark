@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: db_benchmark
+    environment:
+      POSTGRES_DB: benchmark
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    networks:
+      - benchmark_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmark -d benchmark"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  setup:
+    build:
+      context: ./setup
+      dockerfile: Dockerfile
+    container_name: db_setup
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: benchmark
+      PGUSER: benchmark
+      PGPASSWORD: benchmark
+    networks:
+      - benchmark_net
+
+  symfony:
+    build:
+      context: ./symfony
+      dockerfile: Dockerfile
+    container_name: symfony_benchmark
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "pgsql://benchmark:benchmark@postgres:5432/benchmark?serverVersion=18.0.0&charset=utf8"
+    networks:
+      - benchmark_net
+    volumes:
+      - ./symfony:/app
+
+  laravel:
+    build:
+      context: ./laravel
+      dockerfile: Dockerfile
+    container_name: laravel_benchmark
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: benchmark
+      DB_USERNAME: benchmark
+      DB_PASSWORD: benchmark
+      APP_KEY: base64:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=
+    networks:
+      - benchmark_net
+    volumes:
+      - ./laravel:/app
+
+  pdo:
+    build:
+      context: ./pdo
+      dockerfile: Dockerfile
+    container_name: pdo_benchmark
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: benchmark
+      DB_USER: benchmark
+      DB_PASS: benchmark
+    networks:
+      - benchmark_net
+    volumes:
+      - ./pdo:/app
+
+volumes:
+  pgdata:
+
+networks:
+  benchmark_net:
+    driver: bridge

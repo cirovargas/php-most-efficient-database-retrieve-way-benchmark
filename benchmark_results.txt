@@ -1,0 +1,126 @@
+%%% PDO %%%
+=== PDO Benchmark ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       4.462 seconds
+Time elapsed (ms):  4,462.44 ms
+Memory used:        0 B
+Peak memory:        2 MB
+
+%%% PDO_CLASS_MAP %%%
+=== PDO Benchmark (FETCH_CLASS) ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       4.919 seconds
+Time elapsed (ms):  4,918.73 ms
+Memory used:        0 B
+Peak memory:        2 MB
+
+%%% PDO_OBJ %%%
+=== PDO Benchmark (FETCH_OBJ) ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       4.407 seconds
+Time elapsed (ms):  4,407.15 ms
+Memory used:        0 B
+Peak memory:        2 MB
+
+%%% Symfony %%%
+=== Symfony + Doctrine ORM Benchmark ===
+Strategy: toIterable() — hydrated entity objects streamed via DQL
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       47.733 seconds
+Time elapsed (ms):  47733.11 ms
+Memory used:        4 MB
+Peak memory:        14 MB
+
+%%% Laravel %%%
+=== Laravel + Eloquent Benchmark ===
+Strategy: Model::cursor() — Eloquent LazyCollection (PDO streaming)
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       91.955 seconds
+Time elapsed (ms):  91954.79 ms
+Memory used:        2 MB
+Peak memory:        28 MB
+
+%%% PDO_FETCHALL %%%
+=== PDO Benchmark (FETCH_ALL / FETCH_ASSOC) ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       7.727 seconds
+Time elapsed (ms):  7,726.92 ms
+Memory used:        5.54 GB
+Peak memory:        5.54 GB
+
+%%% PDO_CLASS_ALL %%%
+=== PDO Benchmark (FETCH_ALL / FETCH_CLASS) ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       6.282 seconds
+Time elapsed (ms):  6,281.84 ms
+Memory used:        3.32 GB
+Peak memory:        3.32 GB
+
+%%% PDO_OBJ_ALL %%%
+=== PDO Benchmark (FETCH_ALL / FETCH_OBJ) ===
+Connecting to pgsql:host=postgres;port=5432;dbname=benchmark...
+Connected.
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       9.000 seconds
+Time elapsed (ms):  9,000.02 ms
+Memory used:        6.04 GB
+Peak memory:        6.04 GB
+
+%%% Symfony_ALL %%%
+=== Symfony + Doctrine ORM Benchmark (fetch-all) ===
+Strategy: getResult() — all 10M entities loaded into memory first
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       123.336 seconds
+Time elapsed (ms):  123335.84 ms
+Memory used:        16.35 GB
+Peak memory:        16.97 GB
+
+%%% Laravel_ALL %%%
+=== Laravel + Eloquent Benchmark (fetch-all) ===
+Strategy: get() — all 10M models loaded into memory first
+
+=== Results ===
+Rows fetched:       10,000,000
+Active rows:        5,000,000
+Time elapsed:       120.495 seconds
+Time elapsed (ms):  120494.78 ms
+Memory used:        14.2 GB
+Peak memory:        14.54 GB
+
